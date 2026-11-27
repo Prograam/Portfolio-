@@ -1,4 +1,4 @@
-# Chaitanya Sanapala portfolio
+# Rohan Sahu
 
 A dependency-free static reconstruction of the portfolio, its project pages, and its writing pages.
 
