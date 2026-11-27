@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="graphite">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Software engineer in Bangalore building backend pipelines, and the tests that catch them breaking." />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+    <title>Rohan Sahu — Software Engineer</title>
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="preload" href="/assets/outfit-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme && ['graphite', 'blue', 'green', 'rust', 'paper'].includes(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-site-header data-over-hero>
+      <nav class="capsule" aria-label="Primary" data-nav>
+        <span class="capsule-glow" aria-hidden="true"></span>
+        <span class="capsule-light" aria-hidden="true"></span>
+        <span class="nav-dot" data-nav-dot aria-hidden="true"></span>
+        <ul class="nav-links nav-left">
+          <li><a class="nav-link" href="/#work" data-nav-link>Work</a></li>
+          <li><a class="nav-link" href="/#experience" data-nav-link>Experience</a></li>
+        </ul>
+        <a class="nav-logo" href="/#top" aria-label="Switch colour theme" data-theme-toggle>
+          <svg class="logo" viewBox="0 0 1024 1024" role="img" aria-label="C mark">
+            <defs><linearGradient id="logo-gradient" x1="60" y1="150" x2="945" y2="873" gradientUnits="userSpaceOnUse"><stop stop-color="var(--accent-pale)"/><stop offset="1" stop-color="var(--accent-strong)"/></linearGradient></defs>
+            <path transform="translate(512 512) scale(0.82) translate(-502 -512)" fill="url(#logo-gradient)" d="M315 150H885V280H382L220 512L382 742H693L668 705H520L384 512L525 310H885V440H593L544 512L587 574H735L945 873H315L60 512Z" />
+          </svg>
+        </a>
+        <ul class="nav-links nav-right">
+          <li><a class="nav-link" href="/#contact" data-nav-link>Contact</a></li>
+          <li><a class="nav-link" href="/blog/" data-nav-link>Blog</a></li>
+        </ul>
+        <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-menu-button>
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+          <span data-menu-label>Menu</span>
+        </button>
+      </nav>
+      <span class="theme-label" data-theme-label aria-live="polite"></span>
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <ul>
+          <li style="--i:0"><a href="/#work" data-menu-link><span class="kicker">01</span>Work</a></li>
+          <li style="--i:1"><a href="/#experience" data-menu-link><span class="kicker">02</span>Experience</a></li>
+          <li style="--i:2"><a href="/#contact" data-menu-link><span class="kicker">03</span>Contact</a></li>
+          <li style="--i:3"><a href="/blog/" data-menu-link><span class="kicker">04</span>Blog</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" data-hero aria-labelledby="hero-name">
+        <div class="hero-background" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <canvas class="hero-canvas" data-particles></canvas>
+          <div class="hero-vignette"></div>
+        </div>
+        <div class="hero-content" data-intro-content>
+          <div class="hero-title">
+            <p class="eyebrow hero-eyebrow"><span class="status-light"></span>Software Engineer · Bangalore, India</p>
+            <h1 class="hero-name" id="hero-name"><span class="hero-name-ink">Rohan Sahu</span></h1>
+            <div class="hero-sub">
+              <div class="role-scroller" data-role-scroller>
+                <p class="sr-only">Roles: Software Engineer, Backend Engineer, Test Automation Engineer, Applied AI Engineer.</p>
+                <div class="role-window" aria-hidden="true">
+                  <div class="role-track">
+                    <span class="role-item">Software Engineer</span>
+                    <span class="role-item">Backend Engineer</span>
+                    <span class="role-item">Test Automation Engineer</span>
+                    <span class="role-item">Applied AI Engineer</span>
+                    <span class="role-item">Software Engineer</span>
+                  </div>
+                </div>
+                <div class="role-progress"><span class="role-progress-fill"></span></div>
+              </div>
+              <ul class="hero-socials" aria-label="Elsewhere">
+                <li><a class="hero-social" href="https://github.com/Prograam" target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.3 13.3 0 0 0-6.9 0C5.4 1.1 4.2 1.5 4.2 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.7V22"/></svg>
+                </a></li>
+                <li><a class="hero-social" href="https://www.linkedin.com/in/rohan-sahu-13a785218/" target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8v12M5 4.1v.1M10 20v-7a5 5 0 0 1 10 0v7M10 11v9"/><circle cx="5" cy="4" r="1"/></svg>
+                </a></li>
+                <li><a class="hero-social" href="https://x.com/R0hansahu" target="_blank" rel="noreferrer" aria-label="X (opens in a new tab)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20M8 4h-4l12 16h4"/></svg>
+                </a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="sheet">
+        <section class="about wrap" id="about" aria-labelledby="about-title">
+          <p class="section-kicker" data-reveal>About</p>
+          <div class="about-grid">
+            <h2 class="display about-statement" id="about-title" data-reveal>I build backend pipelines, and the tests that catch them breaking.</h2>
+            <div class="about-copy" data-reveal>
+              <p>I’m a software engineer at Cognizant Technology Solutions Health. I build GCP pipelines on Cloud Tasks and Vertex AI/Gemini, replaced LLM-based PDF extraction with a deterministic OpenCV pipeline, and built our Playwright framework from scratch.</p>
+              <p>Before that I spent One and a half years automating tests at Cognizant, so I tend to look for how something will fail before it ships. Outside work I build coding agents, documentation hosting and API marketplace backends.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="projects wrap" id="work" aria-labelledby="work-title">
+          <h2 class="section-kicker" id="work-title">Side projects</h2>
+          <article class="project" id="scaffoldqa" data-reveal>
+            <div class="project-head">
+              <h3 class="display project-title">ScaffoldQA</h3>
+              <a class="project-link-out" href="https://github.com/Prograam/ScaffoldQA-" target="_blank" rel="noreferrer">Project Link: ScaffoldQA ↗</a>
+            </div>
+            <ul class="project-points">
+              <li>Developed a CLI-based scaffolding tool that automates QA automation project setup, reducing environment configuration time from hours to minutes.</li>
+              <li>Generated production-ready project structures with configurable frameworks (Playwright, Selenium, Cypress), reporting, environment management, and CI/CD templates.</li>
+              <li>Automated dependency installation, boilerplate generation, and best-practice folder structures to standardize automation projects across teams.</li>
+            </ul>
+            <p class="project-stack"> Node.js, TypeScript, CLI, Playwright, Selenium, Cypress</p>
+          </article>
+          <article class="project" id="vidchatterx" data-reveal>
+            <div class="project-head">
+              <h3 class="display project-title">VidChatterX </h3>
+            </div>
+            <ul class="project-points">
+              <li>Developed a full-stack real-time messaging platform using Node.js, Express.js, MongoDB, Socket.IO, REST APIs, and WebSockets, supporting 50+ concurrent users with sub-100 ms message latency.</li>
+              <li>Designed secure authentication, session management, and real-time communication over HTTP/WebSocket protocols while optimizing MongoDB queries and connection pooling for high performance.</li>
+              <li>Implemented backend networking concepts including TCP/IP, DNS resolution, and HTTP request handling, ensuring reliable communication across local, staging, and production environments.</li>
+            </ul>
+            <p class="project-stack">   Node.js, Express.js, CLI, TCP Protocol, WebSocket, MongoDB, Rest API, WebRTC</p>
+          </article>
+        </section>
+
+        <section class="experience wrap" id="experience" aria-labelledby="experience-title">
+          <h2 class="section-kicker" id="experience-title">Experience</h2>
+          <article class="job" id="ironrod-health" data-reveal>
+            <div class="job-head"><h3 class="display job-company">Cognizant Tehnology Solutions</h3><p class="job-when">June 2025 – Present</p></div>
+            <p class="job-role">Software Engineer <span>· Bangalore</span></p>
+            <ul class="job-points">
+              <li>Engineered and maintained end-to-end automation scripts and regression test suites using JavaScript, TypeScript, and Python..</li>
+              <li>Executed comprehensive UI/UX testing across web and mobile applications to ensure responsive design and cross-platform consistency..</li>
+              <li>Built and tested scalable web and mobile applications, identifying edge-case defects early across the development lifecycle.</li>
+              <li>Built a Playwright automation framework in TypeScript from scratch, replacing Puppeteer.</li>
+              <li>Signed off feature releases: reviewed acceptance criteria and approved them for production.</li>
+            </ul>
+            <p class="job-tech">TypeScript / OpenCV / Playwright / GCP / Cloud Tasks / Vertex AI / Gemini / Zod</p>
+          </article>
+          <article class="job" id="cognizant" data-reveal>
+            <div class="job-head"><h3 class="display job-company">Cognizant</h3><p class="job-when">Apr 2025– June 2025</p></div>
+            <p class="job-role">Programmer Analyst Trainee<span>· Chennai,Tamil Nadu</span></p>
+            <ul class="job-points">
+              <li>Automated functional, regression and API tests with Selenium, RestAssured and TestNG.</li>
+              <li>Integrated smoke and regression suites into Jenkins CI/CD pipelines.</li>
+              <li>Led feature testing across QA, staging and production environments.</li>
+            </ul>
+            <p class="job-tech">Java / Selenium / RestAssured / TestNG / Jenkins</p>
+          </article>
+        </section>
+
+        <section class="contact-wrap wrap" id="contact" aria-labelledby="contact-title">
+          <div class="contact">
+            <p class="section-kicker">Contact <span>Bangalore, India</span></p>
+            <h2 class="display contact-title" id="contact-title" data-reveal>Say hello</h2>
+            <div class="contact-row" data-reveal>
+              <a class="contact-email" href="mailto:rohansahu30238@gmail.com">rohansahu30238@gmail.com</a>
+              <button class="copy-button" type="button" data-copy="rohansahu30238@gmail.com" aria-label="Copy email address">
+                <svg class="copy-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M12 7V5a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 0 4 5v8a1.5 1.5 0 0 0 1.5 1.5H7"/></svg>
+                <svg class="check-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg><span data-copy-label>Copy</span>
+              </button>
+              <a class="contact-resume" href="/assets/Rohan__Sahu__Resume.pdf" target="_blank" rel="noreferrer">Résumé (PDF) <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              <span class="sr-only" data-copy-status aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© 2026 Rohan Sahu</p>
+        <nav aria-label="Elsewhere">
+          <a class="tap" href="/assets/Rohan__Sahu__Resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
+          <a class="tap" href="https://github.com/Prograam" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="tap" href="https://www.linkedin.com/in/rohan-sahu-13a785218/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="tap" href="https://x.com/R0hansahu" target="_blank" rel="noreferrer">X ↗</a>
+          <a class="tap" href="/blog/">Blog</a>
+        </nav>
+      </div>
+    </footer>
+
+    <button class="motion-toggle" type="button" data-motion-toggle aria-label="Pause animations" aria-pressed="false">
+      <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12"/></svg>
+      <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 4 10 6-10 6z"/></svg><span>Motion</span>
+    </button>
+
+    <dialog class="command" aria-label="Jump to a section" data-command>
+      <div class="command-search">
+        <span aria-hidden="true">⌕</span>
+        <label class="sr-only" for="command-query">Find a project or section</label>
+        <input id="command-query" type="search" placeholder="Find a project or section…" autocomplete="off" data-command-query />
+        <button class="command-close" type="button" data-command-close>Esc</button>
+      </div>
+      <nav class="command-results" aria-label="Destinations">
+        <a href="#scaffoldqa" data-command-item>ScaffoldQA <span>Project</span></a>
+        <a href="#vidchatterx" data-command-item>VidChatterX <span>Project</span></a>
+        <a href="#ironrod-health" data-command-item>IronRod Health <span>Experience</span></a>
+        <a href="#cognizant" data-command-item>Cognizant <span>Experience</span></a>
+        <a href="mailto:rohansahu30238@gmail.com" data-command-item>Email Chaitanya <span>Contact</span></a>
+        <a href="/assets/Rohan__Sahu__Resume.pdf" target="_blank" rel="noreferrer" data-command-item>Open résumé <span>PDF ↗</span></a>
+        <a href="/blog/" data-command-item>Blog <span>Writing</span></a>
+        <a href="https://github.com/Chaitanya045" target="_blank" rel="noreferrer" data-command-item>GitHub <span>Profile ↗</span></a>
+        <a href="https://www.linkedin.com/in/chaitanya-sanapala-390609241/" target="_blank" rel="noreferrer" data-command-item>LinkedIn <span>Profile ↗</span></a>
+        <a href="https://x.com/chrx_chaitanya" target="_blank" rel="noreferrer" data-command-item>X <span>Profile ↗</span></a>
+        <p class="command-empty" data-command-empty hidden>No matches. Try “Rendro” or “email”.</p>
+      </nav>
+      <p class="command-foot">↑ ↓ to move <span>·</span> Enter to go <span>·</span> Esc to close</p>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
