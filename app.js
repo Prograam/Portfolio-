@@ -1,9 +1,9 @@
 (() => {
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 
   const themes = [
-    { id: 'graphite', name: 'Graphite', background: '#0a0a0a', scheme: 'dark' },
+    { id: 'graphite', name: 'Midnight Prism', background: '#101018', scheme: 'dark' },
     { id: 'blue', name: 'Blue', background: '#070b16', scheme: 'dark' },
     { id: 'green', name: 'Green', background: '#06100c', scheme: 'dark' },
     { id: 'rust', name: 'Rust', background: '#120a08', scheme: 'dark' },
@@ -22,127 +22,20 @@
   };
 
   const themeToggle = document.querySelector('[data-theme-toggle]');
-  const themeLabel = document.querySelector('[data-theme-label]');
-  let themeLabelTimer;
-  if (themeToggle) {
-    const currentTheme = () => themes.find((theme) => theme.id === root.dataset.theme) || themes[0];
-    const updateThemeLabel = () => {
-      themeToggle.setAttribute('aria-label', location.pathname === '/' ? `Switch colour theme (current: ${currentTheme().name})` : 'Chaitanya Sanapala, home');
-    };
-    updateThemeLabel();
-    document.addEventListener('themechange', updateThemeLabel);
-    themeToggle.addEventListener('click', (event) => {
-      const header = document.querySelector('[data-site-header]');
-      const isHomeHero = location.pathname === '/' && header?.hasAttribute('data-over-hero') && !header?.hasAttribute('data-solid');
-      if (!isHomeHero || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const nextTheme = themes[(themes.indexOf(currentTheme()) + 1) % themes.length];
-      const change = () => {
-        applyTheme(nextTheme);
-        if (!themeLabel) return;
-        clearTimeout(themeLabelTimer);
-        themeLabel.textContent = nextTheme.name;
-        themeLabel.setAttribute('data-visible', '');
-        themeLabelTimer = window.setTimeout(() => themeLabel.removeAttribute('data-visible'), 1200);
-      };
-      if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(change);
-      else change();
-    });
+  function currentIndex() {
+    return Math.max(0, themes.findIndex(theme => theme.id === root.dataset.theme));
   }
-
-  // Header glass treatment, active section marker and the compact menu.
-  const header = document.querySelector('[data-site-header]');
-  const nav = document.querySelector('[data-nav]');
-  const navLinks = [...document.querySelectorAll('[data-nav-link]')];
-  const hero = document.querySelector('[data-hero]');
-  const menuButton = document.querySelector('[data-menu-button]');
-  const mobileMenu = document.querySelector('[data-mobile-menu]');
-  if (header && hero && header.hasAttribute('data-over-hero')) {
-    const observer = new IntersectionObserver(([entry]) => {
-      header.toggleAttribute('data-solid', !entry?.isIntersecting);
-    }, { rootMargin: '-80px 0px 0px 0px' });
-    observer.observe(hero);
+  function updateControl() {
+    themeToggle?.setAttribute('aria-label', 'Change color theme. Current theme is ' + themes[currentIndex()].name);
   }
-
-  const setActiveNav = (active) => {
-    navLinks.forEach((link) => {
-      if (!link.hash) return;
-      if (link === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  };
-  if (location.pathname === '/' && navLinks.length) {
-    const tracked = navLinks
-      .filter((link) => link.hash && link.pathname === location.pathname)
-      .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
-      .filter(({ section }) => section);
-    if ('IntersectionObserver' in window && tracked.length) {
-      const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveNav(tracked.find(({ section }) => section === entry.target)?.link);
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      tracked.forEach(({ section }) => sectionObserver.observe(section));
-    }
-  }
-
-  if (nav) {
-    let frame = 0;
-    let currentX = 0;
-    let targetX = 0;
-    const moveGlow = () => {
-      currentX += (targetX - currentX) * .18;
-      nav.style.setProperty('--mx', `${currentX}px`);
-      if (Math.abs(targetX - currentX) > .5) frame = requestAnimationFrame(moveGlow);
-      else frame = 0;
-    };
-    const pointGlow = (event, snap = false) => {
-      targetX = event.clientX - nav.getBoundingClientRect().left;
-      if (snap) currentX = targetX;
-      if (!frame) frame = requestAnimationFrame(moveGlow);
-    };
-    nav.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      pointGlow(event, true);
-      nav.setAttribute('data-lit', '');
-    });
-    nav.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse') pointGlow(event); });
-    nav.addEventListener('pointerleave', () => nav.removeAttribute('data-lit'));
-  }
-
-  const closeMenu = (restoreFocus = false) => {
-    if (!menuButton || !mobileMenu) return;
-    menuButton.setAttribute('aria-expanded', 'false');
-    header?.removeAttribute('data-menu-open');
-    mobileMenu.hidden = true;
-    const label = menuButton.querySelector('[data-menu-label]');
-    if (label) label.textContent = 'Menu';
-    if (restoreFocus) menuButton.focus();
-  };
-  menuButton?.addEventListener('click', () => {
-    if (!mobileMenu) return;
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    header?.toggleAttribute('data-menu-open', open);
-    mobileMenu.hidden = !open;
-    const label = menuButton.querySelector('[data-menu-label]');
-    if (label) label.textContent = open ? 'Close' : 'Menu';
+  applyTheme(themes[currentIndex()], false);
+  updateControl();
+  themeToggle?.addEventListener('click', () => {
+    const next = themes[(currentIndex() + 1) % themes.length];
+    applyTheme(next);
+    updateControl();
+    document.querySelector('[data-theme-label]').textContent = next.name;
   });
-  mobileMenu?.querySelectorAll('[data-menu-link]').forEach((link) => link.addEventListener('click', () => closeMenu()));
-
-  // Reveal copy once it enters the viewport. Content stays visible if observers are unavailable.
-  const revealItems = [...document.querySelectorAll('[data-reveal]')];
-  if (!reduceMotion.matches && 'IntersectionObserver' in window && revealItems.length) {
-    root.setAttribute('data-reveal-ready', '');
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.setAttribute('data-revealed', '');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    revealItems.forEach((item) => revealObserver.observe(item));
-  }
 
   // Email copy button with a clipboard fallback for local previews.
   document.querySelectorAll('[data-copy]').forEach((button) => {
@@ -158,10 +51,13 @@
           input.style.opacity = '0';
           document.body.append(input);
           input.select();
-          document.execCommand('copy');
+          const copied = document.execCommand('copy');
           input.remove();
+          button.focus();
+          if (!copied) throw new Error();
         }
       } catch {
+        button.parentElement.querySelector('[data-copy-status]').textContent = 'Select the email address to copy it manually.';
         return;
       }
       clearTimeout(resetTimer);
@@ -238,105 +134,12 @@
     }
   });
   document.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if (dialog && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (dialog?.open) closeCommand();
       else openCommand();
     }
-    if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true' && !dialog?.open) closeMenu(true);
+
   });
 
-  // Small atmospheric particle field, kept deliberately subtle so the type stays dominant.
-  const canvas = document.querySelector('[data-particles]');
-  const motionButton = document.querySelector('[data-motion-toggle]');
-  const heroSection = document.querySelector('[data-hero]');
-  if (canvas && heroSection && motionButton) {
-    const context = canvas.getContext('2d');
-    const particles = [];
-    let animationFrame = 0;
-    let paused = reduceMotion.matches;
-    let width = 0;
-    let height = 0;
-
-    const updateMotionControl = () => {
-      heroSection.dataset.motion = paused ? 'paused' : 'running';
-      root.dataset.motion = paused ? 'paused' : 'running';
-      motionButton.setAttribute('aria-pressed', String(paused));
-      motionButton.setAttribute('aria-label', reduceMotion.matches ? 'Reduced motion enabled' : paused ? 'Resume animations' : 'Pause animations');
-      motionButton.disabled = reduceMotion.matches;
-      if (!paused) draw();
-      else cancelAnimationFrame(animationFrame);
-    };
-
-    const resizeCanvas = () => {
-      const rect = heroSection.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(110, Math.max(42, Math.round(width * height / 14500)));
-      particles.length = 0;
-      for (let index = 0; index < count; index += 1) {
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          radius: Math.random() * 1.35 + .3,
-          alpha: Math.random() * .32 + .08,
-          drift: (Math.random() - .5) * .1,
-          speed: Math.random() * .08 + .015,
-          phase: Math.random() * Math.PI * 2,
-        });
-      }
-    };
-
-    const draw = () => {
-      if (!context || paused) return;
-      context.clearRect(0, 0, width, height);
-      const rgb = getComputedStyle(root).getPropertyValue('--spark-rgb').trim() || '.85 .85 .88';
-      const channels = rgb.split(/\s+/).map((channel) => Math.round(Math.max(0, Math.min(1, Number(channel))) * 255));
-      const now = performance.now() * .001;
-      particles.forEach((particle) => {
-        particle.y -= particle.speed;
-        particle.x += particle.drift;
-        if (particle.y < -4) particle.y = height + 4;
-        if (particle.x < -4) particle.x = width + 4;
-        if (particle.x > width + 4) particle.x = -4;
-        const alpha = particle.alpha * (.55 + Math.sin(now * .65 + particle.phase) * .45);
-        context.beginPath();
-        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${channels[0]}, ${channels[1]}, ${channels[2]}, ${alpha})`;
-        context.fill();
-      });
-      animationFrame = requestAnimationFrame(draw);
-    };
-
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-    motionButton.addEventListener('click', () => {
-      if (reduceMotion.matches) return;
-      paused = !paused;
-      updateMotionControl();
-    });
-    reduceMotion.addEventListener?.('change', () => {
-      paused = reduceMotion.matches;
-      updateMotionControl();
-    });
-    resizeCanvas();
-    updateMotionControl();
-  }
-
-  // Keep role rotation still long enough to read when a pointer rests over it.
-  const roleScroller = document.querySelector('[data-role-scroller]');
-  if (roleScroller) {
-    let pauseTimer;
-    const pause = () => { clearTimeout(pauseTimer); roleScroller.setAttribute('data-reading', ''); };
-    const resume = () => { roleScroller.removeAttribute('data-reading'); };
-    roleScroller.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
-      pauseTimer = window.setTimeout(pause, 700);
-    });
-    roleScroller.addEventListener('pointerleave', () => { clearTimeout(pauseTimer); resume(); });
-    roleScroller.addEventListener('pointercancel', () => { clearTimeout(pauseTimer); resume(); });
-  }
 })();
